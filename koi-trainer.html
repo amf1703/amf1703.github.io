@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach a Koi | Amina Fatima</title>
+<meta name="description" content="Draw a symbol, pick a trick, and watch a tiny neural network learn it live in your browser.">
+<meta property="og:title" content="Teach a Koi"><meta property="og:description" content="Draw a symbol, pick a trick, and a tiny neural network learns it live in your browser.">
+<meta property="og:image" content="https://amf1703.github.io/card.png"><meta property="og:url" content="https://amf1703.github.io/koi-trainer"><meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="pond"><canvas id="pond" role="img" aria-label="A painted pond with three koi"></canvas></div>
+<main>
+  <h1>Teach a Koi</h1>
+  <p>Draw a symbol and pick a trick. A tiny neural network learns it while you watch. Then draw it again.</p>
+  <div class="modes" role="group" aria-label="Mode"><button id="teach">Teach</button><button id="play">Play</button></div>
+  <div id="tricks" role="group" aria-label="Tricks"></div>
+  <div class="slate"><canvas id="pad" aria-label="Drawing pad"></canvas><span id="ghost"></span><div class="bar"><i id="progress"></i></div></div>
+  <p id="say" role="status"></p>
+  <div class="row"><button id="example">Use example symbols</button><button id="reset">Start over</button></div>
+  <section><h2>Inside its brain</h2>
+    <div class="brain"><figure><canvas id="sees" width="16" height="16"></canvas><figcaption>What it sees</figcaption></figure>
+    <figure><canvas id="neurons" width="135" height="50"></canvas><figcaption>24 neurons. Orange looks for ink, blue looks for none</figcaption></figure></div>
+    <div id="bars"></div>
+    <p>Your drawing is shrunk to 16 by 16 squares. Each neuron looks for its own pattern, and together they vote on a trick. Practice means nudging 6,000 or so little numbers until the votes come out right. Nothing you draw leaves your device.</p>
+  </section>
+  <p class="by">By <a href="https://amf1703.github.io">Amina Fatima</a></p>
+</main>
+<script src="brain.js"></script><script src="sketch.js"></script><script src="pond.js"></script><script src="app.js"></script>
+</body></html>
