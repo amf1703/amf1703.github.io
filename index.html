@@ -1,172 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amina Fatima portfolio</title>
-<meta name="description" content="Portfolio of Amina Fatima, Computer Science graduate from Hyderabad: machine learning, software and DevOps training.">
+<title>Teach a Koi | Amina Fatima</title>
+<meta name="description" content="Draw a symbol, pick a trick, and watch a tiny neural network learn it live in your browser.">
+<meta property="og:title" content="Teach a Koi"><meta property="og:description" content="Draw a symbol, pick a trick, and a tiny neural network learns it live in your browser.">
+<meta property="og:image" content="https://amf1703.github.io/koi-trainer/card.png"><meta property="og:url" content="https://amf1703.github.io/koi-trainer/"><meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12283a);--ink:light-dark(#1c3a4d,#f3eff8);--soft:light-dark(#e9e6f4,#1d3d51);--koi:light-dark(#a33f68,#eda6c0);--deep:#1c3a4d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#5f8fa6;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Young Serif',Georgia,serif;line-height:1.1;font-weight:400;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,48px);margin-bottom:28px}h3{font-size:28px}p{margin:12px 0;max-width:62ch}
-a{color:inherit;text-underline-offset:4px}img{max-width:100%;display:block}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--bg);position:relative}.in{max-width:1180px;margin:auto}
-button,.btn{font:700 16px Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border:2px solid currentColor;border-radius:23px;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.fill{background:#a33f68;border-color:#a33f68;color:#fff}
-:focus-visible{outline:3px solid #ffb3c9;outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-#pond{position:fixed;inset:0;width:100%;height:100%;display:block}
-header{position:relative;min-height:100vh;min-height:100svh;padding:16px max(5vw,16px) 32px;color:#fff;display:flex;flex-direction:column;touch-action:pan-y}
-nav{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700;position:relative;background:rgb(24 52 70/.86);border-radius:22px;padding:2px 22px;width:100%;max-width:1180px;margin:auto}nav a{text-decoration:none;padding:10px 0;}nav a:first-child{margin-right:auto}
-.hero{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;width:100%;max-width:1180px;margin:auto}
-.say{background:rgb(24 52 70/.86);border-radius:28px;padding:clamp(22px,3.4vw,42px)}.say h1{font-size:clamp(36px,5.4vw,52px)}.say p{font-size:18px}
-.pads{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,26px)}
-.pad{aspect-ratio:1;display:grid;place-items:center;text-align:center;position:relative;text-decoration:none;color:#fff;text-shadow:0 1px 3px #17343c,0 0 10px #17343c;font:400 clamp(16px,1.9vw,22px)/1.15 'Young Serif',Georgia,serif;padding:14%;animation:bob 7s ease-in-out infinite alternate}
-.pad canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .4s}.pad:hover canvas{transform:rotate(10deg) scale(1.04)}.pad span{position:relative}
-.pad:nth-child(2){animation-delay:-3s;margin-top:22%;margin-bottom:-22%}.pad:nth-child(3){animation-delay:-5s}.pad:nth-child(4){animation-delay:-1s;margin-top:22%;margin-bottom:-22%}
-@keyframes bob{to{transform:translate(5px,-8px) rotate(3deg)}}
-.hint{font-weight:600;background:rgb(24 52 70/.86);border-radius:20px;padding:8px 18px;position:relative;margin:40px auto 0;text-align:center}
-@media(max-width:640px){nav{gap:0 16px;padding:4px 16px;font-size:15.5px;justify-content:space-between}nav a:first-child{width:100%;padding-bottom:0}nav a+a{padding:8px 0}.hero{grid-template-columns:minmax(0,1fr);margin-top:12px}.pads{max-width:330px;width:100%;margin:auto}.hint{margin-top:56px}}
-</style>
-<canvas id="pond" aria-hidden="true"></canvas>
-<header id="top">
-<nav><a href="#top">Amina Fatima</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<div class="hero"><div class="say">
-<h1>Developer by training, designer by instinct, writer by habit.</h1>
-<p>I'm Amina Fatima, a Computer Science graduate from Hyderabad. My work spans machine learning, web development and visual design, and I'm currently training in DevOps and multi-cloud.</p>
-<div class="row"><button class="fill" id="feed">Feed the koi</button><a class="btn" href="#contact">Get in touch</a></div>
-</div>
-<div class="pads" id="pads"></div></div>
-<p class="hint">Touch the water to feed the koi, or choose a lily pad to view a project.</p>
-</header>
-
-<style>
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.shots img{border-radius:16px;width:100%}.shots img:first-child{grid-column:1/-1}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--soft);border-radius:28px;padding:clamp(20px,3vw,34px)}.live{background:#a33f68;color:#fff}
-.tools{font-weight:600;font-size:15px}
-.game{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}.game svg{width:100%}
-#ans button{background:var(--bg);color:var(--ink)}#ans button.ok{background:#0b7a4b;border-color:#0b7a4b;color:#fff}#ans button.no{background:#b81f48;border-color:#b81f48;color:#fff}#msg{min-height:52px;margin-bottom:0}
-@media(max-width:640px){.proj,.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
-.about{background:var(--soft)}.lead{font-size:clamp(19px,2.3vw,23px);margin:0 0 34px}
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}.four div{border-top:4px solid var(--koi);padding-top:16px}.four h3{font-size:24px}
-@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
-</style>
-<main><section class="band about" id="about"><div class="in"><h2>Where engineering meets craft</h2>
-<p class="lead">I care as much about how something feels to use as how it works underneath. From emotion recognition to a themed productivity app, my projects share one aim: technology that is clear, considered and useful.</p>
-<div class="four">
-<div><h3>Development</h3><p>Hands-on project work in Python, JavaScript and PHP, from emotion recognition to interactive web applications.</p></div>
-<div><h3>Design</h3><p>I develop visual concepts in Canva, including design ideas for a restaurant website that is now live.</p></div>
-<div><h3>Content writing</h3><p>I write for digital audiences and have grown two social media blog accounts. I also won first place in an English essay competition.</p></div>
-<div><h3>DevOps</h3><p>Currently training in DevOps with Multi-Cloud at Naresh IT, building a foundation in cloud platforms, automation and CI/CD.</p></div>
-</div></div></section><section class="band" id="projects"><div class="in"><h2>Selected work</h2>
-<article class="proj" id="we-assist"><div><h3>WE-ASSIST</h3>
-<p>An e-learning platform that helps people with autism practise everyday skills, including recognising emotions, telling the time and handling money. Final-year project by a team of three.</p>
-<p><strong>My role:</strong> I was mainly responsible for the emotion recognition file, contributed to the clock module and refined the dataset. The project was adapted from existing code and developed with support from ChatGPT and Claude.</p>
-<p><strong>Key decision:</strong> Bringing every module together introduced bugs. We chose to keep the full set rather than cut features, because the platform was meant to support daily life, not emotion recognition alone.</p>
-<p class="tools">Python, TensorFlow/Keras, OpenCV, Flask, React</p></div>
-<figure class="shots"><img src="home.jpg" alt="WE-ASSIST home page with buttons for each learning module"><img src="clock.jpg" alt="Clock module showing a wrong answer in red"><img src="money.jpg" alt="Money module with rupee notes to choose from"></figure></article>
-<style>
-.mer{margin-bottom:20px}.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}.themes a{text-decoration:none;font-weight:700}.themes a:first-child{grid-column:span 2;grid-row:span 2}.themes img{width:100%;border-radius:16px;margin-bottom:8px;transition:transform .25s}.themes a:hover img{transform:translateY(-4px)}
-@media(max-width:640px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<article class="card mer" id="meraki"><h3>Meraki</h3><p><strong>Third place in a web development competition.</strong></p><p>A productivity app that pairs a to-do list with a timer and ambient sounds, across five distinct visual themes. I contributed to it in Wix and JavaScript, with ChatGPT as a coding aid. Select a theme to explore it.</p>
-<div class="themes"><a href="https://merakitodolist.wixsite.com/retro" target="_blank" rel="noopener"><img src="meraki.jpg" alt="Meraki to-do list in its Retro theme">Retro</a><a href="https://t0d0list.wixsite.com/my-site-1" target="_blank" rel="noopener"><img src="lofi.jpg" alt="Meraki to-do list in its Lofi theme">Lofi</a><a href="https://t0d0list.wixsite.com/soft" target="_blank" rel="noopener"><img src="soft.jpg" alt="Meraki to-do list in its Soft theme">Soft</a><a href="https://t0d0list.wixsite.com/cottagecore" target="_blank" rel="noopener"><img src="cottage.jpg" alt="Meraki to-do list in its Cottage theme">Cottage</a><a href="https://merakitodolist.wixsite.com/ghibli" target="_blank" rel="noopener"><img src="ghibli.jpg" alt="Meraki to-do list in its Ghibli theme">Ghibli</a></div></article>
-<div class="two">
-<article class="card live" id="restaurant"><h3>Khana Khazana Restaurant KSA</h3><p>A live website for my husband's restaurant in Saudi Arabia, produced with a software developer in Riyadh.</p><p><strong>My role:</strong> Design concepts in Canva, recipe content in Excel, and AI-assisted debugging and testing across laptop, mobile and iPad.</p></article>
-
-<article class="card" id="tourism"><h3>Tourism Management Website</h3><p>A travel website with user registration, login, a contact form and email-based password recovery. Developed with a partner and submitted for my web development internship.</p><p class="tools">PHP, MySQL, JavaScript</p></article>
-<article class="card" style="grid-column:1/-1"><h3>Try the clock exercise</h3><div class="game"><svg viewBox="0 0 400 400" role="img" aria-label="Clock face to read"><circle cx="200" cy="200" r="190" fill="#1c3a4d"/><circle cx="200" cy="200" r="166" fill="#fff"/><g id="marks"></g><line id="hh" x1="200" y1="214" x2="200" y2="118" stroke="#1c3a4d" stroke-width="16" stroke-linecap="round"/><line id="mh" x1="200" y1="220" x2="200" y2="66" stroke="#a33f68" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="200" r="13" fill="#1c3a4d"/></svg>
-<div><div class="row" id="ans"></div><p id="msg" role="status">Select the time shown. Inspired by the WE-ASSIST clock module.</p></div></div></article>
-</div></div></section>
-<style>
-.exp{background:var(--soft)}.exp .two{gap:clamp(28px,5vw,72px)}.job,.exp li{padding:16px 0;border-top:2px solid var(--koi)}.job h3{font-size:22px}.job p{margin:6px 0}.exp ul{list-style:none;padding:0;margin:0}
-</style>
-<section class="band exp" id="experience"><div class="in two"><div><h2>Experience</h2>
-<div class="job"><h3>Web Development Intern</h3><p>Unified Mentor Pvt Ltd, April to May 2024</p></div>
-<div class="job"><h3>B.E. Computer Science and Engineering</h3><p>Stanley College of Engineering and Technology for Women, Osmania University. Graduated 2025, CGPA 8.79.</p></div></div>
-<div><h2>Skills and recognition</h2><ul>
-<li><strong>Web:</strong> JavaScript, HTML, CSS, PHP, MySQL</li>
-<li><strong>Machine learning:</strong> Python, TensorFlow/Keras, OpenCV</li>
-<li><strong>Design and content:</strong> Canva, content writing, social media</li>
-<li><strong>Public speaking:</strong> Orator of the Week in high school and college</li>
-<li><strong>Competition:</strong> third place in web development, for Meraki</li></ul></div></div></section></main>
-<style>
-footer{position:relative;padding:clamp(70px,12vw,150px) max(5vw,16px);color:#fff}footer .say{max-width:720px;margin:auto;text-align:center}footer .mail{font:400 clamp(19px,4.4vw,38px)/1.1 'Young Serif',Georgia,serif;display:block;margin:0 0 22px;overflow-wrap:anywhere}footer p{margin-inline:auto}footer small{font-size:14px}
-</style>
-<footer id="contact"><div class="say"><h2>Still reaching for the moon</h2><a class="mail" href="mailto:aminaafatima.17@gmail.com">aminaafatima.17@gmail.com</a><button id="cp" class="fill">Copy email</button><p>Based in Hyderabad and open to remote opportunities in development, design and content.</p></div></footer>
-<script>{
-const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n),T=Math.PI*2;
-$('pads').innerHTML=[['we-assist','WE-ASSIST'],['restaurant','Khana Khazana'],['meraki','Meraki'],['tourism','Tourism website']].map(([h,s])=>`<a class="pad" href="#${h}"><canvas width="420" height="420" aria-hidden="true"></canvas><span>${s}</span></a>`).join('');
-const pick=a=>a[R(a.length)],U=(a,b)=>a+Math.random()*(b-a);
-const dab=(g,x,y,l,w,a,col,al=1)=>{g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';const X=Math.cos(a)*l/2,Y=Math.sin(a)*l/2;g.beginPath();g.moveTo(x-X,y-Y);g.quadraticCurveTo(x+Y*.25,y-X*.25,x+X,y+Y);g.stroke();g.globalAlpha=1};
-const bloom=(g,x,y,s)=>{for(let i=0;i<9;i++)dab(g,x+U(-9,9)*s,y+U(2,7)*s,9*s,4*s,U(-.4,.4),pick(['#8d6f9e','#b0718f']),.7);for(let i=0;i<24;i++){const a=U(Math.PI*1.02,Math.PI*1.98),q=U(3,12)*s;dab(g,x+Math.cos(a)*q*1.15,y+Math.sin(a)*q,U(7,12)*s,U(3,5)*s,a,pick(['#f6dbe2','#eeb3c6','#fff3ee','#dd8fae','#f9e6dc']),.9)}for(let i=0;i<5;i++)dab(g,x+U(-3,3)*s,y+U(-4,0)*s,4*s,3*s,U(0,3),pick(['#f0c65a','#e9a94a']))};
-const G=['#4f7f5b','#5f8f62','#3f6e58','#6d9a66','#47766a','#55806f','#7b9f62'];
-[...document.querySelectorAll('.pad canvas')].forEach((e,n)=>{const g=e.getContext('2d'),cut=[.5,2.6,4.3,5.6][n],inside=(x,y,m)=>{const a=Math.atan2(y/.82,x),d=Math.atan2(Math.sin(a-cut),Math.cos(a-cut));return Math.hypot(x,y/.82)<m&&(Math.abs(d)>.26||Math.hypot(x,y)<40)};g.translate(210,212);
- const lay=(k,m,cols,l,w,al,dx=0)=>{for(let i=0;i<k;i++){const x=U(-190,190),y=U(-160,160);if(inside(x,y,m))dab(g,x+dx,y+dx*1.6,U(l*.6,l*1.4),U(w*.6,w*1.4),U(-.35,.35)+Math.atan2(y,x)*.12,pick(cols),al)}};
- lay(420,176,['#2f5069','#3a5f78','#4a5d86'],34,15,.35,9);lay(900,176,['#356253','#3f6e58','#2f5a52','#41706a'],34,15,.9);lay(700,172,G,28,9,.75);lay(70,170,['#a9bf78','#c3cf90','#8fb4a6','#a79cc7'],20,5,.6);
- for(let i=0;i<46;i++){const a=U(0,T);if(inside(Math.cos(a)*172,Math.sin(a)*141,176))dab(g,Math.cos(a)*174,Math.sin(a)*142,26,5,a+Math.PI/2,pick(['#b9c987','#cfd9a6','#d7a7bd']),.7)}
- lay(150,96,['#315c50','#37655a'],40,14,.75);if(n!==1)bloom(g,[105,0,-100,96][n],-104,3.1)});
-const cv=$('pond'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,bg,glint=[],food=[],rip=[],mouse=null,last=0,seen=new Set(),run=false;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);bg=document.createElement('canvas');bg.width=W;bg.height=H;const g=bg.getContext('2d');g.fillStyle='#5f8fa6';g.fillRect(0,0,W,H);
- const s0=U(0,99),n2=(x,y)=>Math.sin(x/190+s0)+Math.sin(y/120+x/310+s0*2)+Math.sin((x-y*1.7)/150+s0*3)*.8;
- const zones=[['#2f6272','#35706f','#3b5f86','#41747a'],['#4b7ea3','#5b8fb0','#4a86a0','#6a86b8'],['#6fa5b8','#83b2c0','#7f9fca','#6aa39f'],['#9fb9d6','#a99fd0','#b9a9d4','#8fc0c4'],['#d3b4cf','#e2bccb','#c9c3e2','#ead0c8']];
- for(const[k,l,w,al]of[[170,64,20,.8],[62,38,9,.75],[44,24,5,.7]])for(let i=0,n=Math.min(26000,W*H/k);i<n;i++){const x=U(-10,W+10),y=U(-10,H+10),z=Math.max(0,Math.min(4,Math.floor((n2(x,y)+2.6)/5.2*5+U(-.7,.7))));dab(g,x,y,U(l*.5,l*1.4),U(w*.5,w*1.3),U(-.16,.16)+Math.sin(x/140+y/60)*.1,pick(zones[z]),al)}
- for(let i=0,n=W<640?9:20;i<n;i++){const x=i%2?U(W*.72,W):U(0,W*.3),e=U(H*.35,H*.95);for(let y=-10;y<e;y+=U(5,11))dab(g,x+Math.sin(y/70+i)*9+U(-9,9),y,U(14,32),U(2,5),Math.PI/2+U(-.25,.25),pick(['#3d6b4f','#587f4e','#7d9a58','#2f5c56','#97a968']),.42*(1-y/e*.6))}
- const pads=W<640?[[.02,.5,60],[.97,.62,56],[.1,.93,70],[.9,.97,64]]:[[.03,.9,100],[.16,.97,84],[.09,.79,62],[.52,.95,74],[.97,.93,96],[.86,.99,74],[.5,.07,56],[.62,.12,44],[.98,.14,62]];
- for(const[a,b,q]of pads){const X=a*W,Y=b*H;for(const[dy,cs,al]of[[8,['#2b4f68','#3d5480'],.45],[0,G,.85],[-2,['#8fb07a','#b7c98a','#7fa99a','#a79cc7'],.5]])for(let i=0;i<(dy<0?q*.7:q*2.6);i++){const an=U(0,T),d=Math.sqrt(Math.random())*q;dab(g,X+Math.cos(an)*d,Y+dy+Math.sin(an)*d*.4,U(12,28),U(4,9),U(-.15,.15),pick(cs),al)}if(q>58)for(let i=0;i<(q>80?2:1);i++)bloom(g,X+U(-.4,.4)*q,Y+U(-.2,.1)*q,U(1.1,1.6))}
- glint=Array.from({length:Math.min(150,Math.round(W*H/6500))},()=>({x:U(0,W),y:U(0,H),l:U(12,38),w:U(2,5),p:U(0,T),c:pick(['#dfe7ef','#f1d3dc','#c9d8ee','#f5e6cf','#b5d6d4'])}))};size();
-const looks=[['#fff4e6','#d9431a'],['#e2551f','#fff0dc'],['#fff4e6','#c8360f'],['#f0a238','#fff0dc'],['#fff4e6','#e2551f'],['#d9431a','#fff0dc'],['#fff4e6','#2a2c38']];
-const N=14,M=23,fish=looks.slice(0,W<640?5:7).map(([a,b],i)=>{const x=Math.random()*W,y=Math.random()*H,s=(W<640?.85:1.05)+Math.random()*.4;return{a,b,s,x,y,d:Math.random()*T,v:30,ph:i*2,w:Math.random()*T,pts:Array.from({length:M},(_,k)=>({x:x-k*8*s,y})),br:Array.from({length:130},()=>{const k=Math.random()*(N-2),o=U(-1,1);return{k:Math.floor(k),o,l:1+R(2),w:U(3,6.5),j:U(-1.5,1.5),c:0,e:Math.abs(o)}}),sp:[[1,.2,1.1],[4,-.6,.9],[6+i%2,.55,1],[9,-.2,.8],[12,.2,.5]]}});
-for(const f of fish)for(const q of f.br){const on=f.sp.some(([k,o,m])=>Math.hypot((q.k-k)/2.1,(q.o-o)/.95)<m*.9),O={'#fff4e6':['#fbeee2','#f3dcd3','#e6d6e4','#fff8ee'],'#d9431a':['#d9552f','#e2703c','#c24a35','#ee8a4e'],'#e2551f':['#e26a34','#ee8646','#cf5636','#f2a05e'],'#fff0dc':['#fbeadb','#f2d8cd','#e9d9e2'],'#c8360f':['#cf4d35','#db6a42','#b8443c'],'#f0a238':['#eeb04f','#f4c571','#e39a4a'],'#2a2c38':['#3b4560','#4d5573','#2f3a52']};q.c=pick(O[on?f.b:f.a]);if(q.e>.75&&Math.random()<.4)q.c='#a58fb4'}
-const wide=[8,12,14.5,15.5,15.5,14.5,13,11,9,7.4,6,4.8,3.9,3.3];
-const petals=Array.from({length:W<640?9:16},(_,i)=>({x:Math.random(),y:Math.random(),a:Math.random()*T,s:.7+Math.random()*.6,g:i%5===4}));
-const ring=(x,y,m=46)=>{rip.push({x,y,r:3,m});if(rip.length>30)rip.shift()};
-const drop=(x,y)=>{for(let i=0;i<4&&food.length<40;i++)food.push({x:x+R(44)-22,y:y+R(44)-22});ring(x,y,80)};
-const swim=(f,t)=>{
- let tx,ty,fast=0,best=1e9;
- for(const p of food){const q=Math.hypot(p.x-f.x,p.y-f.y);if(q<best){best=q;tx=p.x;ty=p.y;fast=1}}
- if(!fast&&mouse){const q=Math.hypot(mouse.x-f.x,mouse.y-f.y);if(q<320&&q>70){tx=mouse.x;ty=mouse.y}}
- f.w+=(Math.random()-.5)*2.4*t;let want=f.d+Math.sin(f.w*3)*.5;
- if(tx!=null)want=Math.atan2(ty-f.y,tx-f.x);
- else if(f.x<40||f.y<40||f.x>W-40||f.y>H-40)want=Math.atan2(H/2-f.y,W/2-f.x);
- if(fast){let ax=0,ay=0;for(const o of fish)if(o!==f){const q=Math.hypot(o.x-f.x,o.y-f.y)||1;if(q<46){ax+=(f.x-o.x)/q*(1-q/46);ay+=(f.y-o.y)/q*(1-q/46)}}if(best>30)want=Math.atan2(Math.sin(want)+ay*.9,Math.cos(want)+ax*.9)}
- else for(const o of fish)if(o!==f){const q=Math.hypot(o.x-f.x,o.y-f.y);if(q<55)want=Math.atan2(f.y-o.y,f.x-o.x)}
- const df=Math.atan2(Math.sin(want-f.d),Math.cos(want-f.d));f.d+=Math.max(-1,Math.min(1,df))*(fast?4:1.6)*t;
- const goal=fast?Math.max(34,Math.min(150,best*1.5)*Math.max(.25,Math.cos(df))):tx!=null?70:38;f.v+=(goal-f.v)*(fast&&goal<f.v?6:2)*t;f.ph+=t*(3+f.v/16);
- const a=f.d+Math.sin(f.ph)*.22;f.x+=Math.cos(a)*f.v*t;f.y+=Math.sin(a)*f.v*t;
- food=food.filter(p=>{if(Math.hypot(p.x-f.x,p.y-f.y)<18){ring(p.x,p.y);return false}return true});
- const P=f.pts;P[0].x=f.x;P[0].y=f.y;for(let k=1;k<M;k++){const u=P[k-1],p=P[k],q=Math.hypot(p.x-u.x,p.y-u.y)||1,l=8*f.s;p.x=u.x+(p.x-u.x)/q*l;p.y=u.y+(p.y-u.y)/q*l}};
-const ang=(P,k)=>{const a=P[Math.max(0,k-1)],b=P[Math.min(M-1,k+1)];return Math.atan2(a.y-b.y,a.x-b.x)};
-const body=f=>{const L=[],Q=[];f.pts.slice(0,N).forEach((p,k)=>{const a=ang(f.pts,k)+Math.PI/2,w=wide[k]*f.s*.8;L.push([p.x+Math.cos(a)*w,p.y+Math.sin(a)*w]);Q.unshift([p.x-Math.cos(a)*w,p.y-Math.sin(a)*w])});const h=ang(f.pts,0),n=[f.x+Math.cos(h)*11*f.s,f.y+Math.sin(h)*11*f.s],all=[n,...L,...Q];c.beginPath();all.forEach((p,i)=>{const q=all[(i+1)%all.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];i?c.quadraticCurveTo(p[0],p[1],m[0],m[1]):c.moveTo(m[0],m[1])});c.quadraticCurveTo(n[0],n[1],(all[0][0]+all[1][0])/2,(all[0][1]+all[1][1])/2);c.closePath()};
-const fin=(x,y,a,l,w,col)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-w,l,-w*.3);c.quadraticCurveTo(l*.8,w*.6,0,w*.3);c.fill();c.restore()};
-const koi=f=>{const P=f.pts,s=f.s;for(let k=0;k<M-1;k+=1)dab(c,P[k].x+9,P[k].y+15,18*s,(k<N?wide[k]*1.5:7)*s,ang(P,k),k%2?'#2d5068':'#35587a',.2);
- for(let u=-5;u<=5;u++){const q0=u/5;for(let k=N-2;k<M-1-Math.abs(u)%2;k++){const q=(k-N+2)/(M-N+1),z=ang(P,k)+Math.PI/2,o=q0*s*(2.5+26*q**1.1)+Math.sin(f.ph-k*.55)*q*8*s;dab(c,P[k].x+Math.cos(z)*o,P[k].y+Math.sin(z)*o,13*s,(1.6+q*2.6)*s,ang(P,k)-q0*q*.7,['#f6e7e2','#e3cfe0','#fff6ee','#f0c3b4'][(u+k+9)%4],.5)}}
- const a=ang(P,3),g=Math.sin(f.ph*.6)*.2;for(const k of[1,-1])for(let i=0;i<6;i++){const z=a+k*(Math.PI/2+.35+i*.14+g);for(let d=1;d<4;d++)dab(c,P[3].x+Math.cos(z)*(6+d*7.5)*s,P[3].y+Math.sin(z)*(6+d*7.5)*s,10*s,(4.4-d*.7)*s,z,['#f8e9e2','#ead2dc','#f3c9b8'][(i+d)%3],.6)}
- for(const q of f.br){const p=P[q.k],A=ang(P,q.k),z=A+Math.PI/2,o=q.o*wide[q.k]*s*.74+q.j*.6;dab(c,p.x+Math.cos(z)*o,p.y+Math.sin(z)*o,(8+q.l*4)*s,q.w*s*(q.k>9?.6:1),A+q.o*-.12,q.c,.92)}
- const h=ang(P,0);for(const k of[1,-1])dab(c,f.x+Math.cos(h+k*1.1)*8*s,f.y+Math.sin(h+k*1.1)*8*s,2*s,2.6*s,h,'#33405c',.9)};
-const petal=(p,now)=>{const x=((p.x+now/190000)%1)*(W+60)-30,y=p.y*H+Math.sin(now/2400+p.a*3)*8;dab(c,x+3,y+4,13*p.s,6*p.s,p.a*.3,'#3d5f7c',.3);dab(c,x,y,13*p.s,6*p.s,p.a*.3,p.g?'#8fae6c':'#f4d3dc',.9);dab(c,x-1,y-1,8*p.s,2.6*p.s,p.a*.3,p.g?'#c1cf8f':'#fff4ef',.9)};
-const paint=now=>{c.drawImage(bg,0,0,W,H);for(const q of glint)dab(c,q.x+Math.sin(now/1900+q.p)*7,q.y,q.l,q.w,Math.sin(q.p)*.12,q.c,.12+.4*Math.max(0,Math.sin(now/1300+q.p*2)));
- fish.forEach(koi);petals.forEach(p=>petal(p,now));for(const p of food)dab(c,p.x,p.y,3,6,0,'#f0c46c');
- c.lineWidth=2;for(const r of rip){c.strokeStyle=`rgb(246 232 240/${.7*(1-r.r/r.m)})`;c.lineWidth=3.4;c.setLineDash([11,8,5,10]);c.beginPath();c.ellipse(r.x,r.y,r.r,r.r*.7,0,0,T);c.stroke();c.setLineDash([])}};
-const loop=now=>{if(!run)return;const t=Math.min(.04,(now-last)/1000);last=now;fish.forEach(f=>swim(f,t));rip=rip.filter(r=>(r.r+=42*t)<r.m);paint(now);requestAnimationFrame(loop)};
-for(let i=0;i<240;i++)fish.forEach(f=>swim(f,.03));paint(0);
-addEventListener('resize',()=>{const w=W;if(innerWidth===w&&Math.abs(innerHeight-H)<120)return;size();paint(0)});
-const eye=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);const on=seen.size>0&&!calm;if(on&&!run){run=true;last=performance.now();requestAnimationFrame(loop)}else if(!on)run=false});
-for(const el of[document.querySelector('header'),document.querySelector('footer')]){eye.observe(el);el.addEventListener('pointermove',e=>{mouse={x:e.clientX,y:e.clientY}});el.addEventListener('pointerleave',()=>{mouse=null});el.addEventListener('click',e=>{if(e.target.closest('a,button,.say'))return;drop(e.clientX,e.clientY);if(calm)paint(0)})}
-$('feed').onclick=()=>{for(let i=0;i<4;i++)drop(W*(.15+Math.random()*.7),H*(.15+Math.random()*.7));if(calm)paint(0)};
-
-let m='';for(let i=1;i<=12;i++){const a=i*T/12;m+=`<text x="${200+Math.sin(a)*136}" y="${212-Math.cos(a)*136}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="36" fill="#1c3a4d">${i}</text>`}$('marks').innerHTML=m;
-const f2=(h,n)=>h+':'+String(n).padStart(2,'0');
-const ask=(h,n)=>{$('hh').setAttribute('transform',`rotate(${h*30+n/2} 200 200)`);$('mh').setAttribute('transform',`rotate(${n*6} 200 200)`);const good=f2(h,n),s=new Set([good]);while(s.size<3)s.add(f2(R(12)+1,R(12)*5));
-$('ans').innerHTML=[...s].sort().map(t=>`<button>${t}</button>`).join('');for(const b of $('ans').children)b.onclick=()=>{if(b.textContent===good){b.className='ok';$('msg').textContent='Correct, it is '+good+'.';for(const x of $('ans').children)x.disabled=true;setTimeout(()=>{ask(R(12)+1,R(12)*5);$('msg').textContent='Select the time shown.'},1500)}else{b.className='no';$('msg').textContent='Not quite. The shorter hand shows the hour.'}}};ask(10,10);
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText('aminaafatima.17@gmail.com');$('cp').textContent='Copied'}catch{$('cp').textContent='Select the address above to copy it'}};
-}</script></body></html>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="pond"><canvas id="pond" role="img" aria-label="A painted pond with three koi"></canvas></div>
+<main>
+  <h1>Teach a Koi</h1>
+  <p>Draw a symbol and pick a trick. A tiny neural network learns it while you watch. Then draw it again.</p>
+  <div class="modes" role="group" aria-label="Mode"><button id="teach">Teach</button><button id="play">Play</button></div>
+  <div id="tricks" role="group" aria-label="Tricks"></div>
+  <div class="slate"><canvas id="pad" aria-label="Drawing pad"></canvas><span id="ghost"></span><div class="bar"><i id="progress"></i></div></div>
+  <p id="say" role="status"></p>
+  <div class="row"><button id="example">Use example symbols</button><button id="reset">Start over</button></div>
+  <section><h2>Inside its brain</h2>
+    <div class="brain"><figure><canvas id="sees" width="16" height="16"></canvas><figcaption>What it sees</figcaption></figure>
+    <figure><canvas id="neurons" width="135" height="50"></canvas><figcaption>24 neurons. Orange looks for ink, blue looks for none</figcaption></figure></div>
+    <div id="bars"></div>
+    <p>Your drawing is shrunk to 16 by 16 squares. Each neuron looks for its own pattern, and together they vote on a trick. Practice means nudging 6,000 or so little numbers until the votes come out right. Nothing you draw leaves your device.</p>
+  </section>
+  <p class="by">By <a href="https://amf1703.github.io">Amina Fatima</a></p>
+</main>
+<script src="brain.js"></script><script src="sketch.js"></script><script src="pond.js"></script><script src="app.js"></script>
+</body></html>
